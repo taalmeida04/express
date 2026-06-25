@@ -10,38 +10,67 @@ import { mostrarCPF } from './ex8.js'
 
 const app = express()
 
-app.get('/ex1', (req, res) => {
-   res.send(declaracaovariaveis())
+
+
+app.get('/ex1/:nome/:idade', (req, res) => {
+    let { nome, idade } = req.params
+    res.send(declaracaovariaveis(nome, idade))
 })
+
+
+app.get('/ex3/:a/:b', (req, res) => {
+    let { a, b } = req.params
+    res.send(operadoresrelacionais(Number(a), Number(b)))
+})
+
+
+app.get('/ex5/:idade', (req, res) => {
+    let { idade } = req.params
+    res.send(idades(Number(idade)))
+})
+
+app.get('/ex6/:mes', (req, res) => {
+    let { mes } = req.params
+    res.send(mesDoAno(Number(mes)))
+})
+
+
+
 
 app.get('/ex2', (req, res) => {
-   res.send(operadoresaritmeticos())
+
+    let produto = Number(req.query.produto)
+    let quantidade = Number(req.query.quantidade)
+    let desconto = Number(req.query.desconto)
+
+    let resultado = (produto * quantidade) - desconto
+
+    res.send("O valor final é: R$ " + resultado)
 })
 
-app.get('/ex3', (req, res) => {
-   res.send(operadoresrelacionais(5, 5))
-})
 
 app.get('/ex4', (req, res) => {
-   res.send(operadoreslogicos(18, "sim"))
-})
 
-app.get('/ex5', (req, res) => {
-   res.send(idades(17))
-})
+    let idade = Number(req.query.idade)
+    let convite = req.query.convite
 
-app.get('/ex6', (req, res) => {
-   res.send(mesDoAno(5))
+    res.send(operadoreslogicos(idade, convite))
 })
 
 app.get('/ex7', (req, res) => {
-   res.send(tabuada(5))
+
+    let numero = Number(req.query.numero)
+
+    res.send(tabuada(numero))
 })
 
 app.get('/ex8', (req, res) => {
-   res.send(mostrarCPF("12345678900"))
+
+    let cpf = req.query.cpf
+
+    res.send(mostrarCPF(cpf))
 })
 
 app.listen(3000, () => {
-  console.log('Server is running on http://localhost:3000')
+    console.log("Servidor rodando em http://localhost:3000")
 })

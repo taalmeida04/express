@@ -1,6 +1,4 @@
-function declaracaovariaveis (){
-    let nome = "Talita";
-    let idade = 16;
+function declaracaovariaveis(nome, idade) {
     return "Nome: " + nome + " Idade: " + idade;
 }
 
